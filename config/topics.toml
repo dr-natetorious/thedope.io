@@ -1,0 +1,73 @@
+[[topic]]
+slug = "hbm-memory-semis"
+name = "HBM & Memory Semiconductors"
+description = "High-bandwidth memory supply chain, CoWoS packaging, SK Hynix, Micron, Samsung DRAM"
+threshold = 0.28
+seed_phrases = [
+    "HBM high bandwidth memory supply constraints",
+    "SK Hynix CoWoS yield packaging",
+    "Micron DRAM memory capacity",
+    "Samsung memory semiconductor supply chain",
+    "HBM3E production capacity AI chips",
+]
+
+[[topic]]
+slug = "ai-infrastructure"
+name = "AI Infrastructure"
+description = "GPU supply, data center buildout, power constraints, hyperscaler capex"
+threshold = 0.28
+seed_phrases = [
+    "AI data center GPU supply Nvidia",
+    "hyperscaler capex infrastructure spending",
+    "power constraints AI compute energy",
+    "Blackwell H100 chip supply allocation",
+    "AI inference training infrastructure buildout",
+]
+
+[[topic]]
+slug = "fintech-banking"
+name = "Fintech & Banking AI"
+description = "JPMorgan Chase, enterprise AI adoption, banking technology, regulatory developments"
+threshold = 0.30
+seed_phrases = [
+    "JPMorgan Chase AI technology banking",
+    "enterprise AI financial services adoption",
+    "banking regulation technology compliance",
+    "fintech AI developer tools enterprise",
+]
+
+[[topic]]
+slug = "options-markets"
+name = "Options & Derivatives Markets"
+description = "Options flow, volatility, macro market structure, semiconductor equity moves"
+threshold = 0.30
+seed_phrases = [
+    "options flow unusual activity derivatives",
+    "VIX volatility market structure",
+    "semiconductor equity options SMH MU",
+    "macro options positioning hedge funds",
+]
+
+[[topic]]
+slug = "gaming-industry"
+name = "Gaming Industry"
+description = "AAA game releases, industry deals, Unreal Engine, gaming hardware"
+threshold = 0.32
+seed_phrases = [
+    "AAA video game release announcement",
+    "gaming industry acquisition deal",
+    "Unreal Engine 5 game development",
+    "PlayStation Xbox Nintendo gaming hardware",
+]
+
+[[topic]]
+slug = "spacex-launch"
+name = "SpaceX & Commercial Space"
+description = "SpaceX launches, Starship, Starlink, commercial space industry"
+threshold = 0.30
+seed_phrases = [
+    "SpaceX Starship launch mission",
+    "Starlink satellite constellation",
+    "commercial space industry launch",
+    "SpaceX rocket reusability Falcon",
+]

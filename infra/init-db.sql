@@ -1,0 +1,3 @@
+CREATE DATABASE thedope;
+\c thedope;
+CREATE EXTENSION IF NOT EXISTS vector;

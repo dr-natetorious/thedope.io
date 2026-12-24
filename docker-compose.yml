@@ -1,0 +1,110 @@
+services:
+  postgresql:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  temporal:
+    image: temporalio/auto-setup:latest
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    environment:
+      - DB=postgres12
+      - DB_PORT=5432
+      - POSTGRES_USER=postgres
+      - POSTGRES_PWD=postgres
+      - POSTGRES_SEEDS=postgresql
+    ports:
+      - "7233:7233"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://$(hostname -i):7243/api/v1/cluster-info > /dev/null"]
+      interval: 10s
+      timeout: 10s
+      retries: 15
+      start_period: 30s
+
+  temporal-ui:
+    image: temporalio/ui:latest
+    depends_on:
+      - temporal
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+      - TEMPORAL_CORS_ORIGINS=http://localhost:3000
+    ports:
+      - "8088:8080"
+
+  worker:
+    build:
+      context: ./pipeline
+      dockerfile: Dockerfile
+    depends_on:
+      temporal:
+        condition: service_healthy
+      postgresql:
+        condition: service_healthy
+    environment:
+      - TEMPORAL_HOST=temporal:7233
+      - DB_HOST=postgresql
+      - DB_PORT=5432
+      - DB_NAME=thedope
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+      - LITELLM_BASE_URL=http://host.docker.internal:8000
+      - LITELLM_MODEL=openai/qwen3.6-27b
+      - EMBED_BASE_URL=http://host.docker.internal:8081
+      - EMBED_MODEL=qwen3-embedding
+      - EMBED_DIMS=1024
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./config:/app/config:ro
+    restart: on-failure
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    ports:
+      - "8082:8080"
+    environment:
+      - DB_HOST=postgresql
+      - DB_PORT=5432
+      - DB_NAME=thedope
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: on-failure
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://api:8080
+    volumes:
+      - ./web/src:/app/src
+      - ./web/index.html:/app/index.html
+      - ./web/tailwind.config.js:/app/tailwind.config.js
+    restart: on-failure
+
+volumes:
+  postgres_data:

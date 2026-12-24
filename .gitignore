@@ -137,6 +137,17 @@ dist
 !.yarn/sdks
 !.yarn/versions
 
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# App
+output/
+*.db
+
 # Vite files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*

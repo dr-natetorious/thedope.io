@@ -1,0 +1,69 @@
+[[feed]]
+url = "https://feeds.arstechnica.com/arstechnica/index"
+outlet = "Ars Technica"
+topic_hints = ["ai-infrastructure", "gaming-industry", "hbm-memory-semis"]
+
+[[feed]]
+url = "https://www.theregister.com/headlines.atom"
+outlet = "The Register"
+topic_hints = ["ai-infrastructure", "hbm-memory-semis"]
+
+[[feed]]
+url = "https://www.tomshardware.com/feeds/all"
+outlet = "Tom's Hardware"
+topic_hints = ["hbm-memory-semis", "ai-infrastructure"]
+
+[[feed]]
+url = "https://hnrss.org/frontpage"
+outlet = "Hacker News"
+topic_hints = ["ai-infrastructure", "hbm-memory-semis"]
+
+[[feed]]
+url = "https://feeds.reuters.com/reuters/technologyNews"
+outlet = "Reuters Technology"
+topic_hints = ["ai-infrastructure", "fintech-banking", "spacex-launch"]
+
+[[feed]]
+url = "https://www.nasaspaceflight.com/feed/"
+outlet = "NASASpaceFlight"
+topic_hints = ["spacex-launch"]
+
+[[feed]]
+url = "https://spacenews.com/feed/"
+outlet = "SpaceNews"
+topic_hints = ["spacex-launch"]
+
+[[feed]]
+url = "https://www.theverge.com/rss/index.xml"
+outlet = "The Verge"
+topic_hints = ["ai-infrastructure", "gaming-industry"]
+
+[[feed]]
+url = "https://www.eurogamer.net/feed"
+outlet = "Eurogamer"
+topic_hints = ["gaming-industry"]
+
+[[feed]]
+url = "https://feeds.marketwatch.com/marketwatch/topstories/"
+outlet = "MarketWatch"
+topic_hints = ["options-markets", "fintech-banking"]
+
+[[feed]]
+url = "https://spectrum.ieee.org/feeds/feed.rss"
+outlet = "IEEE Spectrum"
+topic_hints = ["hbm-memory-semis", "ai-infrastructure"]
+
+[[feed]]
+url = "https://news.google.com/rss/search?q=SK+Hynix+HBM+memory&hl=en-US&gl=US&ceid=US:en"
+outlet = "Google News: HBM"
+topic_hints = ["hbm-memory-semis"]
+
+[[feed]]
+url = "https://news.google.com/rss/search?q=Micron+Technology+earnings+DRAM&hl=en-US&gl=US&ceid=US:en"
+outlet = "Google News: Micron"
+topic_hints = ["hbm-memory-semis", "options-markets"]
+
+[[feed]]
+url = "https://news.google.com/rss/search?q=SpaceX+Starship+launch&hl=en-US&gl=US&ceid=US:en"
+outlet = "Google News: SpaceX"
+topic_hints = ["spacex-launch"]
